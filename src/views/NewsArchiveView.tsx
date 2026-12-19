@@ -53,7 +53,7 @@ export function NewsArchiveView({
 
   return (
     <div className="min-h-[75vh] py-12 lg:py-16">
-      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8 xl:pl-24">
+      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
           <div className="border-b border-white/10 pb-8">
             <span className="text-[12px] font-bold text-[#57D9E4]">مرجع رسمی اخبار</span>

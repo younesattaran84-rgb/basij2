@@ -106,7 +106,7 @@ export function Footer({ deputies, onNavigate }: FooterProps) {
       <AmbientBrandBackground />
 
       {/* Centered Horizontal Hairline Divider cradling the official Basij logo */}
-      <div className="relative z-10 mx-auto max-w-[1380px] px-4 pt-16 sm:px-6 lg:px-8 xl:pl-24">
+      <div className="relative z-10 mx-auto max-w-[1380px] px-4 pt-16 sm:px-6 lg:px-8">
         <div className="flex items-center gap-6">
           <div className="h-[1px] flex-1 bg-[linear-gradient(90deg,rgba(255,255,255,0.2),transparent)]" />
           <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/[0.08] p-2.5 shadow-[0_14px_40px_-10px_rgba(0,0,0,0.65),inset_0_1px_1px_rgba(255,255,255,0.3)] backdrop-blur-xl">
@@ -121,7 +121,7 @@ export function Footer({ deputies, onNavigate }: FooterProps) {
         </div>
       </div>
 
-      <div className="relative z-10 mx-auto max-w-[1380px] px-4 pt-14 pb-6 sm:px-6 lg:px-8 xl:pl-24">
+      <div className="relative z-10 mx-auto max-w-[1380px] px-4 pt-14 pb-6 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">

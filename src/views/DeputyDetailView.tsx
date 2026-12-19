@@ -56,7 +56,7 @@ export function DeputyDetailView({
           }}
         />
 
-        <div className="relative z-10 mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8 xl:pl-24">
+        <div className="relative z-10 mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-8 space-y-5">
               <div className="flex items-center gap-3">
@@ -132,7 +132,7 @@ export function DeputyDetailView({
 
       {/* Dark Frosted Glass Sticky Tab Bar */}
       <div className="liquid-glass-nav sticky top-[61px] z-20">
-        <div className="mx-auto flex max-w-[1380px] items-center gap-2 overflow-x-auto no-scrollbar px-4 sm:px-6 lg:px-8 xl:pl-24">
+        <div className="mx-auto flex max-w-[1380px] items-center gap-2 overflow-x-auto no-scrollbar px-4 sm:px-6 lg:px-8">
           {tabs.map((t) => {
             const active = tab === t.id;
             return (
@@ -166,7 +166,7 @@ export function DeputyDetailView({
       </div>
 
       {/* Unified Dark Obsidian Tab Content */}
-      <div className="mx-auto max-w-[1380px] px-4 py-12 sm:px-6 lg:px-8 xl:pl-24 lg:py-16">
+      <div className="mx-auto max-w-[1380px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <AnimatePresence mode="wait">
           {tab === 'about' && (
             <motion.div

@@ -139,7 +139,7 @@ export function CourseDetailView({ course, deputy, onNavigate }: CourseDetailVie
           }}
         />
 
-        <div className="relative z-10 mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8 xl:pl-24">
+        <div className="relative z-10 mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           {deputy && (
             <div className="mb-6 flex flex-wrap items-center gap-3 text-xs sm:text-[13px]">
               <button
@@ -254,7 +254,7 @@ export function CourseDetailView({ course, deputy, onNavigate }: CourseDetailVie
 
       {/* Sticky Animated layoutId Tab Bar */}
       <div className="liquid-glass-nav sticky top-[58px] z-20 sm:top-[64px]">
-        <div className="mx-auto flex max-w-[1380px] items-center gap-1 overflow-x-auto no-scrollbar px-4 sm:gap-2 sm:px-6 lg:px-8 xl:pl-24">
+        <div className="mx-auto flex max-w-[1380px] items-center gap-1 overflow-x-auto no-scrollbar px-4 sm:gap-2 sm:px-6 lg:px-8">
           {tabs.map((t) => {
             const Icon = t.icon;
             const active = tab === t.id;
@@ -289,7 +289,7 @@ export function CourseDetailView({ course, deputy, onNavigate }: CourseDetailVie
       </div>
 
       {/* Tab Body */}
-      <div className="mx-auto max-w-[1380px] px-4 py-10 sm:px-6 sm:py-14 lg:px-8 xl:pl-24">
+      <div className="mx-auto max-w-[1380px] px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <AnimatePresence mode="wait">
           {tab === 'about' && (
             <motion.div

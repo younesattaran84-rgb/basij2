@@ -174,7 +174,7 @@ export function AdminDashboardView({
   /* ---------------- Dark Obsidian Demo Login ---------------- */
   if (!entered) {
     return (
-      <div className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-12 pb-24 text-white lg:pb-12 lg:pl-20">
+      <div className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-12 pb-24 text-white lg:pb-12">
         <motion.div
           initial={{ opacity: 0, y: 20, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -580,8 +580,8 @@ export function AdminDashboardView({
         )}
       </AnimatePresence>
 
-      {/* Main Content Area (lg:pl-20 clears left floating frosted-glass rail) */}
-      <div className="relative z-10 flex flex-1 flex-col min-w-0 lg:pl-20">
+      {/* Main Content Area */}
+      <div className="relative z-10 flex flex-1 flex-col min-w-0">
         {/* Slim Dark Frosted Glass Top Bar */}
         <header className="liquid-glass-nav sticky top-0 z-20 flex items-center justify-between gap-4 px-4 py-3.5 sm:px-7">
           <div className="flex items-center gap-3 min-w-0">

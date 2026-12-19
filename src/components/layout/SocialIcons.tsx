@@ -65,11 +65,9 @@ export function InstagramGlyph({ className = 'h-4 w-4' }: { className?: string }
 function SafeSocialIcon({
   id,
   src,
-  isDark,
 }: {
   id: 'eitaa' | 'bale';
   src: string;
-  isDark: boolean;
 }) {
   const [failed, setFailed] = useState(false);
 
@@ -91,11 +89,7 @@ function SafeSocialIcon({
       alt=""
       aria-hidden="true"
       onError={() => setFailed(true)}
-      className={`h-4 w-4 object-contain ${id === 'eitaa' ? 'rounded-[3px]' : ''} transition-all duration-200 ${
-        isDark
-          ? 'grayscale contrast-110 brightness-110 opacity-85 group-hover:grayscale-0 group-hover:contrast-100 group-hover:brightness-100 group-hover:opacity-100'
-          : 'grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100'
-      }`}
+      className="h-4 w-4 sm:h-5 sm:w-5 object-contain transition-transform duration-200 group-hover:scale-105"
     />
   );
 }
@@ -130,10 +124,10 @@ export function SocialIconLinks({
           }`}
         >
           {link.id === 'eitaa' && (
-            <SafeSocialIcon id="eitaa" src={BRAND_ASSETS.eitaaLogo} isDark={isDark} />
+            <SafeSocialIcon id="eitaa" src={BRAND_ASSETS.eitaaLogo} />
           )}
           {link.id === 'bale' && (
-            <SafeSocialIcon id="bale" src={BRAND_ASSETS.baleLogo} isDark={isDark} />
+            <SafeSocialIcon id="bale" src={BRAND_ASSETS.baleLogo} />
           )}
           {link.id === 'instagram' && (
             <InstagramGlyph className="h-4 w-4 transition-colors duration-200 group-hover:text-[#E1211C]" />

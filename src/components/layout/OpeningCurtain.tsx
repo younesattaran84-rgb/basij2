@@ -9,7 +9,8 @@ import {
   useRef,
   useState,
 } from 'react';
-import { BrandLogo } from './SocialIcons';
+import { BRAND_ASSETS, SOCIAL_LINKS } from '../../data/mockData';
+import { BrandLogo, InstagramGlyph } from './SocialIcons';
 
 const VOLUMETRIC_MOTES: Array<{
   top: string;
@@ -57,6 +58,7 @@ export function OpeningCurtain({ children, onOpeningStateChange }: OpeningCurtai
   }));
   const [introInteractive, setIntroInteractive] = useState(true);
   const [heroInteractive, setHeroInteractive] = useState(false);
+  const [mobileHandedOff, setMobileHandedOff] = useState(false);
 
   const mouseNormX = useMotionValue(0.5);
   const mouseNormY = useMotionValue(0.5);
@@ -125,6 +127,7 @@ export function OpeningCurtain({ children, onOpeningStateChange }: OpeningCurtai
     const syncState = (v: number) => {
       setIntroInteractive(v <= 0.5);
       setHeroInteractive(v >= 0.45);
+      setMobileHandedOff(v >= 0.96);
       onOpeningStateChange?.(v < 0.75);
     };
     syncState(smoothProgress.get());
@@ -153,6 +156,8 @@ export function OpeningCurtain({ children, onOpeningStateChange }: OpeningCurtai
   // Dual-layer crossfade strictly clipped inside Layer 2
   const miniPreviewOpacity = useTransform(smoothProgress, [0, 0.35], [1, 0]);
   const realHeroOpacity = useTransform(smoothProgress, [0.25, 0.95], [0, 1]);
+  // On mobile/tablet (< 1024px), cleanly fade sticky overlay at end of stage to hand off to unclipped normal-flow Hero
+  const mobileStageFade = useTransform(smoothProgress, [0.88, 1], [1, 0]);
 
   const scrollToExpandedHero = useCallback(() => {
     const stage = introStageRef.current;
@@ -183,9 +188,12 @@ export function OpeningCurtain({ children, onOpeningStateChange }: OpeningCurtai
       ref={introStageRef}
       id="home-intro-stage"
       data-intro-stage="true"
-      className="relative h-[185vh] w-full bg-[#070911]"
+      className={`relative z-20 h-[160vh] w-full bg-transparent lg:z-auto lg:h-[185vh] lg:bg-[#070911] ${
+        !isDesktop && mobileHandedOff ? 'pointer-events-none' : 'pointer-events-auto'
+      }`}
     >
-      <div
+      <motion.div
+        style={!isDesktop ? { opacity: mobileStageFade } : undefined}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
         className="sticky top-0 h-[100dvh] w-full overflow-hidden bg-[#070911]"
@@ -420,6 +428,47 @@ export function OpeningCurtain({ children, onOpeningStateChange }: OpeningCurtai
               <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-x-1 md:h-4 md:w-4" />
             </button>
 
+            {/* Minimal logo-only official social links — fade out cleanly with Opening Screen */}
+            <div className="relative z-20 mt-4 flex items-center justify-center gap-3 sm:mt-5">
+              {SOCIAL_LINKS.map((link) => (
+                <a
+                  key={link.id}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={
+                    link.id === 'eitaa'
+                      ? 'کانال ایتا'
+                      : link.id === 'bale'
+                        ? 'کانال بله'
+                        : 'صفحه اینستاگرام'
+                  }
+                  title={link.label}
+                  className="group flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/[0.07] text-white/80 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-white/45 hover:bg-white/15 hover:text-white sm:h-10 sm:w-10"
+                >
+                  {link.id === 'eitaa' && (
+                    <img
+                      src={BRAND_ASSETS.eitaaLogo}
+                      alt=""
+                      aria-hidden="true"
+                      className="h-4 w-4 sm:h-5 sm:w-5 object-contain transition-transform duration-200 group-hover:scale-105"
+                    />
+                  )}
+                  {link.id === 'bale' && (
+                    <img
+                      src={BRAND_ASSETS.baleLogo}
+                      alt=""
+                      aria-hidden="true"
+                      className="h-4 w-4 sm:h-5 sm:w-5 object-contain transition-transform duration-200 group-hover:scale-105"
+                    />
+                  )}
+                  {link.id === 'instagram' && (
+                    <InstagramGlyph className="h-4 w-4 sm:h-[18px] sm:w-[18px] transition-colors duration-200 group-hover:text-white" />
+                  )}
+                </a>
+              ))}
+            </div>
+
             <button
               type="button"
               onClick={scrollToExpandedHero}
@@ -527,7 +576,7 @@ export function OpeningCurtain({ children, onOpeningStateChange }: OpeningCurtai
             </div>
           </motion.button>
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   );
 }

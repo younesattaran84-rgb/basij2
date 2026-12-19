@@ -1,5 +1,5 @@
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { LivingLogoCanvas } from './components/effects/LivingLogoCanvas';
 import { PenCursor } from './components/effects/PenCursor';
 import { Footer } from './components/layout/Footer';
@@ -25,15 +25,42 @@ import type {
   ViewRoute,
 } from './types/app';
 import { computePortalFormStatus } from './utils/persian';
-import { AdminDashboardView } from './views/AdminDashboardView';
 import { ArticleReaderModal } from './views/ArticleReaderModal';
-import { CourseDetailView } from './views/CourseDetailView';
-import { DeputyDetailView } from './views/DeputyDetailView';
-import { FadaeiView } from './views/FadaeiView';
-import { FormsPortalView } from './views/FormsPortalView';
 import { HomeView } from './views/HomeView';
-import { MartyrsCongressView } from './views/MartyrsCongressView';
-import { NewsArchiveView } from './views/NewsArchiveView';
+
+// Route-level code splitting for snappy initial load and smaller main JS chunk
+const NewsArchiveView = lazy(() =>
+  import('./views/NewsArchiveView').then((m) => ({ default: m.NewsArchiveView })),
+);
+const DeputyDetailView = lazy(() =>
+  import('./views/DeputyDetailView').then((m) => ({ default: m.DeputyDetailView })),
+);
+const CourseDetailView = lazy(() =>
+  import('./views/CourseDetailView').then((m) => ({ default: m.CourseDetailView })),
+);
+const MartyrsCongressView = lazy(() =>
+  import('./views/MartyrsCongressView').then((m) => ({ default: m.MartyrsCongressView })),
+);
+const FadaeiView = lazy(() =>
+  import('./views/FadaeiView').then((m) => ({ default: m.FadaeiView })),
+);
+const FormsPortalView = lazy(() =>
+  import('./views/FormsPortalView').then((m) => ({ default: m.FormsPortalView })),
+);
+const AdminDashboardView = lazy(() =>
+  import('./views/AdminDashboardView').then((m) => ({ default: m.AdminDashboardView })),
+);
+
+function RouteFallback() {
+  return (
+    <div
+      aria-busy="true"
+      className="flex min-h-[70vh] w-full items-center justify-center bg-[#070911]"
+    >
+      <div className="h-8 w-8 animate-pulse rounded-full border border-white/20 bg-white/[0.08]" />
+    </div>
+  );
+}
 
 export default function App() {
   const [route, setRoute] = useState<ViewRoute>({ name: 'home' });
@@ -231,13 +258,13 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen bg-[#070911] text-[#F8FAFC]" dir="rtl">
-        {/* ONE persistent root-level Dark Obsidian ambient canvas (never unmounts -> zero flashes/flickers) */}
+        {/* ONE persistent root-level Dark Obsidian ambient canvas */}
         <LivingLogoCanvas />
 
         {/* Desktop-only ultra-clean pen nib cursor + single hollow trailing ring */}
         <PenCursor />
 
-        {/* Global Translucent Frosted-Glass Quick-Access Bar — ALWAYS mounted including inside Admin Panel */}
+        {/* Desktop: minimal floating glass scroll-to-top arrow | Mobile/Tablet: persistent frosted-glass bottom dock */}
         <VerticalQuickRail
           route={route}
           openFormsCount={openFormsCount}
@@ -258,157 +285,163 @@ export default function App() {
           />
         )}
 
-        <main className={`relative z-10 ${!isAdminWorld ? 'pb-24 lg:pb-0' : ''} ${!isAdminWorld && route.name !== 'home' ? 'pt-14 lg:pt-[70px]' : ''}`}>
-          <AnimatePresence mode="wait">
-            {route.name === 'home' && (
-              <motion.div
-                key="view-home"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.25 }}
-              >
-                <HomeView
-                  news={news}
-                  deputies={deputies}
-                  forms={forms}
-                  onNavigate={navigate}
-                  onSelectArticle={setActiveArticle}
-                  onOpeningStateChange={setIsOpeningVisible}
-                />
-              </motion.div>
-            )}
+        <main
+          className={`relative z-10 ${!isAdminWorld ? 'pb-24 lg:pb-0' : ''} ${
+            !isAdminWorld && route.name !== 'home' ? 'pt-14 lg:pt-[70px]' : ''
+          }`}
+        >
+          <Suspense fallback={<RouteFallback />}>
+            <AnimatePresence mode="wait">
+              {route.name === 'home' && (
+                <motion.div
+                  key="view-home"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.25 }}
+                >
+                  <HomeView
+                    news={news}
+                    deputies={deputies}
+                    forms={forms}
+                    onNavigate={navigate}
+                    onSelectArticle={setActiveArticle}
+                    onOpeningStateChange={setIsOpeningVisible}
+                  />
+                </motion.div>
+              )}
 
-            {route.name === 'news' && (
-              <motion.div
-                key={`view-news-${route.category ?? 'all'}`}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.25 }}
-              >
-                <NewsArchiveView
-                  news={news}
-                  deputies={deputies}
-                  initialCategory={route.category ?? 'همه'}
-                  onSelectArticle={setActiveArticle}
-                />
-              </motion.div>
-            )}
+              {route.name === 'news' && (
+                <motion.div
+                  key={`view-news-${route.category ?? 'all'}`}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.25 }}
+                >
+                  <NewsArchiveView
+                    news={news}
+                    deputies={deputies}
+                    initialCategory={route.category ?? 'همه'}
+                    onSelectArticle={setActiveArticle}
+                  />
+                </motion.div>
+              )}
 
-            {route.name === 'deputy' && activeDeputy && (
-              <motion.div
-                key={`view-deputy-${activeDeputy.slug}`}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.25 }}
-              >
-                <DeputyDetailView
-                  deputy={activeDeputy}
-                  allDeputies={deputies}
-                  courses={courses}
-                  news={news}
-                  onNavigate={navigate}
-                  onSelectArticle={setActiveArticle}
-                />
-              </motion.div>
-            )}
+              {route.name === 'deputy' && activeDeputy && (
+                <motion.div
+                  key={`view-deputy-${activeDeputy.slug}`}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.25 }}
+                >
+                  <DeputyDetailView
+                    deputy={activeDeputy}
+                    allDeputies={deputies}
+                    courses={courses}
+                    news={news}
+                    onNavigate={navigate}
+                    onSelectArticle={setActiveArticle}
+                  />
+                </motion.div>
+              )}
 
-            {route.name === 'course' && activeCourse && (
-              <motion.div
-                key={`view-course-${activeCourse.id}`}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.25 }}
-              >
-                <CourseDetailView
-                  course={activeCourse}
-                  deputy={deputies.find((d) => d.slug === activeCourse.deputySlug)}
-                  onNavigate={navigate}
-                />
-              </motion.div>
-            )}
+              {route.name === 'course' && activeCourse && (
+                <motion.div
+                  key={`view-course-${activeCourse.id}`}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.25 }}
+                >
+                  <CourseDetailView
+                    course={activeCourse}
+                    deputy={deputies.find((d) => d.slug === activeCourse.deputySlug)}
+                    onNavigate={navigate}
+                  />
+                </motion.div>
+              )}
 
-            {route.name === 'congress' && (
-              <motion.div
-                key={`view-congress-${route.tab ?? 'martyrs'}-${route.martyrId ?? 'list'}`}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.25 }}
-              >
-                <MartyrsCongressView
-                  martyrs={martyrs}
-                  memorials={memorials}
-                  initialTab={route.tab}
-                  initialMartyrId={route.martyrId}
-                  onNavigate={navigate}
-                />
-              </motion.div>
-            )}
+              {route.name === 'congress' && (
+                <motion.div
+                  key={`view-congress-${route.tab ?? 'martyrs'}-${route.martyrId ?? 'list'}`}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.25 }}
+                >
+                  <MartyrsCongressView
+                    martyrs={martyrs}
+                    memorials={memorials}
+                    initialTab={route.tab}
+                    initialMartyrId={route.martyrId}
+                    onNavigate={navigate}
+                  />
+                </motion.div>
+              )}
 
-            {route.name === 'fadaei' && (
-              <motion.div
-                key="view-fadaei"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.25 }}
-              >
-                <FadaeiView onNavigate={navigate} />
-              </motion.div>
-            )}
+              {route.name === 'fadaei' && (
+                <motion.div
+                  key="view-fadaei"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.25 }}
+                >
+                  <FadaeiView onNavigate={navigate} />
+                </motion.div>
+              )}
 
-            {route.name === 'forms' && (
-              <motion.div
-                key="view-forms"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.25 }}
-              >
-                <FormsPortalView
-                  forms={forms}
-                  deputies={deputies}
-                  initialFormId={route.formId}
-                  initialFilter={route.filter}
-                  onNavigate={navigate}
-                  onSubmitForm={handleSubmitForm}
-                />
-              </motion.div>
-            )}
+              {route.name === 'forms' && (
+                <motion.div
+                  key="view-forms"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.25 }}
+                >
+                  <FormsPortalView
+                    forms={forms}
+                    deputies={deputies}
+                    initialFormId={route.formId}
+                    initialFilter={route.filter}
+                    onNavigate={navigate}
+                    onSubmitForm={handleSubmitForm}
+                  />
+                </motion.div>
+              )}
 
-            {route.name === 'admin' && (
-              <motion.div
-                key="view-admin"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.25 }}
-              >
-                <AdminDashboardView
-                  initialTab={route.tab}
-                  news={news}
-                  deputies={deputies}
-                  courses={courses}
-                  martyrs={martyrs}
-                  memorials={memorials}
-                  forms={forms}
-                  submissions={submissions}
-                  onUpdateNews={setNews}
-                  onUpdateCourses={setCourses}
-                  onUpdateMartyrs={setMartyrs}
-                  onUpdateMemorials={setMemorials}
-                  onPublishForm={handlePublishForm}
-                  onToggleFormStatus={handleToggleFormStatus}
-                  onUpdateSubmissionStatus={handleUpdateSubmissionStatus}
-                  onNavigate={navigate}
-                />
-              </motion.div>
-            )}
-          </AnimatePresence>
+              {route.name === 'admin' && (
+                <motion.div
+                  key="view-admin"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.25 }}
+                >
+                  <AdminDashboardView
+                    initialTab={route.tab}
+                    news={news}
+                    deputies={deputies}
+                    courses={courses}
+                    martyrs={martyrs}
+                    memorials={memorials}
+                    forms={forms}
+                    submissions={submissions}
+                    onUpdateNews={setNews}
+                    onUpdateCourses={setCourses}
+                    onUpdateMartyrs={setMartyrs}
+                    onUpdateMemorials={setMemorials}
+                    onPublishForm={handlePublishForm}
+                    onToggleFormStatus={handleToggleFormStatus}
+                    onUpdateSubmissionStatus={handleUpdateSubmissionStatus}
+                    onNavigate={navigate}
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </Suspense>
         </main>
 
         {!isAdminWorld && <Footer deputies={deputies} onNavigate={navigate} />}

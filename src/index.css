@@ -91,14 +91,14 @@
   }
 }
 
-/* Attached Square Geometric Pattern PNG (white-on-transparent optimized tile) */
+/* Ultra-lightweight pure SVG Diamond-Square Geometric Pattern (< 1 KB, Retina-sharp) */
 .obsidian-square-pattern {
-  background-image: url("/assets/aistudio/square-pattern-white.png");
+  background-image: url("/assets/patterns/diamond-square.svg");
   background-repeat: repeat;
-  background-size: 480px 480px;
+  background-size: 72px 72px;
   background-position: center top;
   mix-blend-mode: screen;
-  opacity: 0.12;
+  opacity: 0.14;
 }
 
 /* Smooth GPU-composited aurora orb drift (25s-40s, zero opacity/filter flicker) */

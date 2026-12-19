@@ -83,7 +83,7 @@ export function HorizontalNavbar({
         className="pointer-events-none absolute right-0 bottom-0 h-[2px] w-full bg-[linear-gradient(270deg,#7C82F8_0%,#34D399_50%,#F87171_100%)]"
       />
 
-      <div className="mx-auto flex h-14 max-w-[1380px] items-center justify-between gap-2.5 px-3 sm:px-6 lg:h-auto lg:gap-4 lg:px-8 xl:pl-24">
+      <div className="mx-auto flex h-14 max-w-[1380px] items-center justify-between gap-2.5 px-3 sm:px-6 lg:h-auto lg:gap-4 lg:px-8">
         {/* Right: Official Basij Logo + two-line title */}
         <button
           type="button"

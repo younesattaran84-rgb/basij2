@@ -91,7 +91,7 @@ export function MartyrsCongressView({
             }}
           />
 
-          <div className="relative z-10 mx-auto max-w-[1220px] px-4 sm:px-6 lg:px-8 xl:pl-24">
+          <div className="relative z-10 mx-auto max-w-[1220px] px-4 sm:px-6 lg:px-8">
             <button
               type="button"
               onClick={() => setSelectedMartyrId(null)}
@@ -169,7 +169,7 @@ export function MartyrsCongressView({
           </div>
         </section>
 
-        <div className="mx-auto max-w-[1220px] space-y-10 px-4 py-10 sm:px-6 lg:px-8 xl:pl-24">
+        <div className="mx-auto max-w-[1220px] space-y-10 px-4 py-10 sm:px-6 lg:px-8">
           {/* Biography */}
           <div className="liquid-glass-card rounded-3xl p-5 sm:p-8">
             <h2 className="text-lg font-extrabold text-white sm:text-xl">زندگینامه و سلوک</h2>
@@ -289,7 +289,7 @@ export function MartyrsCongressView({
           }}
         />
 
-        <div className="relative z-10 mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8 xl:pl-24">
+        <div className="relative z-10 mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div className="max-w-2xl space-y-4">
               <div className="flex flex-wrap items-center gap-2.5">
@@ -332,7 +332,7 @@ export function MartyrsCongressView({
 
       {/* Sticky layoutId Tabs */}
       <div className="liquid-glass-nav sticky top-[58px] z-20 sm:top-[64px]">
-        <div className="mx-auto flex max-w-[1380px] items-center gap-2 overflow-x-auto no-scrollbar px-4 sm:px-6 lg:px-8 xl:pl-24">
+        <div className="mx-auto flex max-w-[1380px] items-center gap-2 overflow-x-auto no-scrollbar px-4 sm:px-6 lg:px-8">
           {tabs.map((t) => {
             const active = tab === t.id;
             return (
@@ -365,7 +365,7 @@ export function MartyrsCongressView({
       </div>
 
       {/* Tab Body */}
-      <div className="mx-auto max-w-[1380px] px-4 py-10 sm:px-6 sm:py-14 lg:px-8 xl:pl-24">
+      <div className="mx-auto max-w-[1380px] px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <AnimatePresence mode="wait">
           {tab === 'martyrs' && (
             <motion.div

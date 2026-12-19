@@ -23,10 +23,9 @@ interface VerticalQuickRailProps {
 }
 
 /**
- * Persistent Translucent Frosted-Glass Quick-Access Bar:
- * - Desktop (>= 1024px / lg): Left Vertical Glass Rail with scroll-progress ring
- * - Mobile & Tablet (< 1024px): Bottom Floating Glass Dock
- * Synchronizes active glass highlight with BOTH current route AND visible Home section.
+ * Adaptive Frosted-Glass Quick Controls:
+ * - Desktop (>= 1024px): Minimal Floating Frosted-Glass Scroll-to-Top Arrow ONLY (no left vertical rail)
+ * - Mobile & Tablet (< 1024px): Persistent Translucent Frosted-Glass Bottom Dock on ALL pages (including Admin)
  */
 export function VerticalQuickRail({
   route,
@@ -37,6 +36,7 @@ export function VerticalQuickRail({
 }: VerticalQuickRailProps) {
   const { scrollYProgress } = useScroll();
   const [percent, setPercent] = useState(0);
+  const [showScrollTop, setShowScrollTop] = useState(false);
   const [homeSection, setHomeSection] = useState<'home' | 'deputies'>('home');
   const [clickedHighlight, setClickedHighlight] = useState<QuickNavTarget | null>(null);
   const highlightTimerRef = useRef<number | null>(null);
@@ -47,6 +47,13 @@ export function VerticalQuickRail({
   }, [scrollYProgress]);
 
   useEffect(() => {
+    const onScroll = () => setShowScrollTop(window.scrollY > 240);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
     return () => {
       if (highlightTimerRef.current !== null) {
         window.clearTimeout(highlightTimerRef.current);
@@ -54,7 +61,7 @@ export function VerticalQuickRail({
     };
   }, []);
 
-  // Track active Home section (#home-hero vs #deputies-showcase) when viewing Home
+  // Track active Home section (#home-hero vs #deputies-showcase) when viewing Home on mobile/tablet dock
   useEffect(() => {
     if (route.name !== 'home' || hidden) {
       setHomeSection('home');
@@ -125,8 +132,9 @@ export function VerticalQuickRail({
     onQuickNavigate(target);
   };
 
-  const circumference = 2 * Math.PI * 16;
+  const circumference = 2 * Math.PI * 19;
   const strokeDashoffset = circumference * (1 - percent);
+  const topBtnVisible = showScrollTop && !hidden;
 
   const items: Array<{
     id: QuickNavTarget;
@@ -151,98 +159,54 @@ export function VerticalQuickRail({
 
   return (
     <>
-      {/* Desktop (>= 1024px) Unified Dark Translucent Liquid Glass Left Vertical Rail */}
-      <aside
-        aria-label="نوار دسترسی سریع"
-        className={`fixed left-4 top-1/2 z-50 hidden -translate-y-1/2 flex-col items-center gap-1.5 rounded-full border border-white/20 bg-[#0B0E18]/35 p-2 shadow-[0_12px_36px_rgba(0,0,0,0.48),inset_0_1px_1px_rgba(255,255,255,0.18)] backdrop-blur-2xl transition-all duration-500 lg:flex ${
-          hidden ? 'opacity-0 -translate-x-4 pointer-events-none' : 'opacity-100 translate-x-0'
+      {/* Desktop (>= 1024px): Minimal Floating Frosted-Glass Scroll-to-Top Arrow ONLY */}
+      <button
+        type="button"
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        aria-label="بازگشت به بالا"
+        title="بازگشت به بالا"
+        className={`group fixed bottom-6 left-6 z-50 hidden h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-[#0B0E18]/35 text-white/90 shadow-[0_8px_28px_rgba(0,0,0,0.28),inset_0_1px_1px_rgba(255,255,255,0.45)] backdrop-blur-2xl transition-all duration-300 hover:-translate-y-0.5 hover:border-white/50 hover:bg-white/20 hover:text-white lg:flex ${
+          topBtnVisible
+            ? 'pointer-events-auto scale-100 opacity-100'
+            : 'pointer-events-none scale-90 opacity-0'
         }`}
       >
-        {items.map((item) => {
-          const Icon = item.icon;
-          const active = activeId === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => handlePress(item.id)}
-              aria-label={item.label}
-              aria-current={active ? 'page' : undefined}
-              className={`group relative flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-200 ${
-                active
-                  ? 'border-transparent text-white'
-                  : 'border-transparent text-slate-300 hover:border-white/25 hover:bg-white/12 hover:text-white hover:backdrop-blur-xl'
-              }`}
-            >
-              {active && (
-                <motion.span
-                  layoutId="rail-active-glass-ring"
-                  transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                  className="pointer-events-none absolute inset-0 rounded-full border border-white/55 bg-white/25 shadow-[inset_0_1px_1px_rgba(255,255,255,0.75)] backdrop-blur-xl"
-                />
-              )}
-              <Icon className="relative z-10 h-[18px] w-[18px]" />
-              {typeof item.badge === 'number' && item.badge > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 z-20 flex h-4 min-w-4 items-center justify-center rounded-full border border-white/35 bg-[#0B0E18]/85 px-1 text-[9.5px] font-bold text-[#6EE7B7] tabular-nums backdrop-blur-md">
-                  {toPersianDigits(item.badge)}
-                </span>
-              )}
-              <span className="pointer-events-none absolute left-[calc(100%+12px)] z-30 whitespace-nowrap rounded-lg border border-white/15 bg-[#0B0E18]/92 px-3 py-1.5 text-[11.5px] font-medium text-white opacity-0 shadow-xl backdrop-blur-xl transition-all duration-200 -translate-x-1 group-hover:translate-x-0 group-hover:opacity-100">
-                {item.label}
-              </span>
-            </button>
-          );
-        })}
-
-        <div className="my-1 h-px w-5 bg-white/15" aria-hidden="true" />
-
-        {/* Back to top with 3-color progress ring */}
-        <button
-          type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          aria-label="بازگشت به بالا"
-          className="group relative flex h-10 w-10 items-center justify-center rounded-full border border-transparent text-slate-200 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/12 hover:text-white hover:backdrop-blur-xl"
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 44 44"
+          className="pointer-events-none absolute inset-0 h-full w-full -rotate-90"
         >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 38 38"
-            className="absolute inset-0 h-full w-full -rotate-90"
-          >
-            <circle
-              cx="19"
-              cy="19"
-              r="16"
-              stroke="rgba(255,255,255,0.16)"
-              strokeWidth="1.8"
-              fill="none"
-            />
-            <motion.circle
-              cx="19"
-              cy="19"
-              r="16"
-              stroke="url(#railScrollGrad)"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              fill="none"
-              strokeDasharray={circumference}
-              strokeDashoffset={strokeDashoffset}
-            />
-            <defs>
-              <linearGradient id="railScrollGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#7C82F8" />
-                <stop offset="50%" stopColor="#34D399" />
-                <stop offset="100%" stopColor="#F87171" />
-              </linearGradient>
-            </defs>
-          </svg>
-          <ArrowUp className="relative z-10 h-4 w-4" />
-          <span className="pointer-events-none absolute left-[calc(100%+12px)] whitespace-nowrap rounded-lg border border-white/15 bg-[#0B0E18]/92 px-3 py-1.5 text-[11.5px] font-medium text-white opacity-0 shadow-xl backdrop-blur-xl transition-all duration-200 -translate-x-1 group-hover:translate-x-0 group-hover:opacity-100">
-            بازگشت به بالا
-          </span>
-        </button>
-      </aside>
+          <circle
+            cx="22"
+            cy="22"
+            r="19"
+            stroke="rgba(255,255,255,0.14)"
+            strokeWidth="1.5"
+            fill="none"
+          />
+          <motion.circle
+            cx="22"
+            cy="22"
+            r="19"
+            stroke="url(#scrollTopGlassGrad)"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            fill="none"
+            strokeDasharray={circumference}
+            strokeDashoffset={strokeDashoffset}
+          />
+          <defs>
+            <linearGradient id="scrollTopGlassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#7C82F8" />
+              <stop offset="50%" stopColor="#34D399" />
+              <stop offset="100%" stopColor="#F87171" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <ArrowUp className="relative z-10 h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5" />
+      </button>
 
-      {/* Tablet & Mobile (< 1024px) Unified Dark Translucent Liquid Glass Floating Bottom Dock */}
+      {/* Tablet & Mobile (< 1024px): Persistent Translucent Frosted-Glass Floating Bottom Dock */}
       <nav
         aria-label="دسترسی سریع موبایل"
         className={`fixed bottom-3 inset-x-3 z-50 flex h-14 items-center justify-around gap-0.5 rounded-2xl border border-white/20 bg-[#0B0E18]/55 px-1.5 shadow-[0_12px_36px_rgba(0,0,0,0.58),inset_0_1px_1px_rgba(255,255,255,0.18)] backdrop-blur-2xl transition-all duration-500 lg:hidden ${

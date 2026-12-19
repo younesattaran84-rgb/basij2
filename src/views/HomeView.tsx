@@ -169,16 +169,16 @@ export function HomeView({
                 transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
                 className="relative z-10 flex flex-col"
               >
-                <div className="p-4 pb-0 sm:p-5 sm:pb-0">
+                <div className="p-3 pb-0 sm:p-5 sm:pb-0">
                   <div className="relative">
                     <ArchMediaFrame
                       label={activeSlide.aspectTag}
                       caption="قالب گرافیکی آماده جایگزینی تصویر شاخص"
                       accent={activeSlideDeputy?.accentColor ?? '#3B3B85'}
                       secondary={activeSlideDeputy?.secondaryColor ?? '#236535'}
-                      className="aspect-[16/10] w-full sm:h-[245px] sm:aspect-auto"
+                      className="h-[138px] w-full sm:h-[210px] lg:h-[245px]"
                     />
-                    <div className="absolute bottom-2.5 right-2.5 left-2.5 flex items-center justify-between rounded-xl border border-white/15 bg-[#0B0E18]/78 px-3 py-1.5 text-[10.5px] text-white backdrop-blur-xl sm:bottom-3 sm:right-3 sm:left-3 sm:px-3.5 sm:py-2 sm:text-[11.5px]">
+                    <div className="absolute bottom-2 right-2 left-2 flex items-center justify-between rounded-xl border border-white/15 bg-[#0B0E18]/78 px-2.5 py-1 text-[10px] text-white backdrop-blur-xl sm:bottom-3 sm:right-3 sm:left-3 sm:px-3.5 sm:py-2 sm:text-[11.5px]">
                       <span className="truncate font-semibold">
                         {activeSlideDeputy?.shortName ?? activeSlide.category}
                       </span>
@@ -189,28 +189,28 @@ export function HomeView({
                   </div>
                 </div>
 
-                <div className="p-4 text-right sm:px-6 sm:pb-6 sm:pt-5">
-                  <div className="flex items-center justify-between gap-2 text-[11.5px]">
-                    <div className="flex items-center gap-2 text-[#57D9E4]">
+                <div className="p-3 text-right sm:px-6 sm:pb-6 sm:pt-5">
+                  <div className="flex items-center justify-between gap-2 text-[10.5px] sm:text-[11.5px]">
+                    <div className="flex items-center gap-1.5 text-[#57D9E4] sm:gap-2">
                       <span className="font-semibold">{activeSlide.category}</span>
                       <span aria-hidden="true" className="text-white/30">·</span>
                       <span className="text-slate-400 tabular-nums">
                         {toPersianDigits(activeSlide.readMinutes)} دقیقه مطالعه
                       </span>
                     </div>
-                    <span className="text-[11px] font-semibold text-[#34D399]">
+                    <span className="text-[10.5px] font-semibold text-[#34D399] sm:text-[11px]">
                       رویداد شاخص
                     </span>
                   </div>
 
-                  <h2 className="mt-2 line-clamp-2 text-[17px] font-extrabold leading-[1.5] text-white sm:text-[19px]">
+                  <h2 className="mt-1.5 line-clamp-2 text-[14.5px] font-extrabold leading-[1.45] text-white sm:mt-2 sm:text-[19px] sm:leading-[1.5]">
                     {activeSlide.title}
                   </h2>
-                  <p className="mt-1.5 line-clamp-2 text-[13px] leading-[1.8] text-slate-300">
+                  <p className="mt-1.5 line-clamp-2 text-[12.5px] leading-[1.7] text-slate-300 sm:text-[13px] sm:leading-[1.8]">
                     {activeSlide.excerpt}
                   </p>
 
-                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-white/10 pt-3.5">
+                  <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-white/10 pt-2.5 sm:mt-4 sm:pt-3.5">
                     <button
                       type="button"
                       onClick={() => onSelectArticle(activeSlide)}
@@ -251,6 +251,81 @@ export function HomeView({
     </div>
   );
 
+  const heroTextColumn = (
+    <div className="lg:col-span-6 space-y-3 sm:space-y-4 lg:space-y-6">
+      {/* Fixed single-line baseline alignment for محور فعالیت */}
+      <div className="inline-flex max-w-full items-center gap-2 flex-nowrap overflow-hidden rounded-full border border-white/15 bg-white/[0.05] px-3 py-1 text-[11px] font-semibold text-slate-200 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.5)] backdrop-blur-2xl sm:gap-2.5 sm:px-4 sm:py-1.5 sm:text-[12.5px]">
+        <span className="leading-6 whitespace-nowrap shrink-0 sm:leading-7">محور فعالیت:</span>
+        <RotatingPhraseSlot
+          phrases={HERO_PHRASES}
+          className="font-extrabold text-[#34D399] shrink-0"
+        />
+        <span aria-hidden="true" className="hidden sm:inline leading-7 text-[#D5BC91] shrink-0">•</span>
+        <span className="leading-7 whitespace-nowrap font-bold text-[#F87171] shrink-0 hidden sm:inline">
+          استان اصفهان
+        </span>
+      </div>
+
+      <h1 className="text-[22px] font-black leading-[1.35] text-white sm:text-3xl lg:text-5xl lg:leading-[1.28]">
+        معلم تراز انقلاب؛
+        <span className="flowing-gradient-text-dark mt-1 block">
+          پیشگام اندیشه، فرهنگ و خدمت
+        </span>
+      </h1>
+
+      <p className="max-w-[52ch] text-[13px] leading-6 text-slate-300 sm:text-sm sm:leading-[1.85] lg:text-base lg:leading-[1.9]">
+        روایت رسمی فعالیت‌های تشکیلاتی، بیانیه‌ها، دوره‌های توانمندسازی و اردوهای جهادی بسیج دانشجویی دانشگاه فرهنگیان استان اصفهان در یک درگاه منسجم و بدون نیاز به حساب کاربری.
+      </p>
+
+      <div className="flex flex-wrap items-center gap-2.5 pt-1 sm:gap-3">
+        <MagneticButton
+          onClick={() => onNavigate({ name: 'forms' })}
+          className="group inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-[linear-gradient(135deg,#3B3B85_0%,#236535_100%)] px-4 py-2.5 text-xs font-bold text-white shadow-[0_18px_40px_-14px_rgba(59,59,133,0.65)] whitespace-nowrap sm:h-12 sm:gap-2.5 sm:px-6 sm:text-sm"
+        >
+          <span>ثبت‌نام رویدادها و پرسشنامه‌ها</span>
+          <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-1.5 sm:h-4 sm:w-4" />
+        </MagneticButton>
+
+        <MagneticButton
+          strength={0.16}
+          onClick={() => {
+            const el = document.getElementById('deputies-showcase');
+            el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }}
+          className="liquid-glass-card group inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold text-white transition-colors hover:border-white/30 hover:bg-white/[0.10] whitespace-nowrap sm:h-12 sm:px-6 sm:text-sm"
+        >
+          <Layers className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+          <span>معاونت‌ها و کنگره شهدا</span>
+        </MagneticButton>
+      </div>
+
+      {/* Single compact 3-column dark frosted glass stats bar */}
+      <div className="liquid-glass-card grid w-full max-w-md grid-cols-3 divide-x divide-x-reverse divide-white/10 rounded-2xl py-2.5 px-2 text-center text-[11px] text-slate-300 sm:max-w-fit sm:px-3 sm:py-3 sm:text-[12.5px]">
+        <span className="px-1.5 sm:px-4 whitespace-nowrap">
+          <AnimatedCounter
+            value={deputies.length}
+            className="font-black text-white"
+          />{' '}
+          معاونت تخصصی
+        </span>
+        <span className="px-1.5 sm:px-4 whitespace-nowrap">
+          <AnimatedCounter
+            value={openForms.length}
+            className="font-black text-[#34D399]"
+          />{' '}
+          فرم باز
+        </span>
+        <span className="px-1.5 sm:px-4 whitespace-nowrap">
+          <AnimatedCounter
+            value={news.length}
+            className="font-black text-[#7C82F8]"
+          />{' '}
+          گزارش و بیانیه
+        </span>
+      </div>
+    </div>
+  );
+
   return (
     <div ref={homeScrollRef} className="relative bg-transparent">
       {/* Scroll-Choreographed Subtle Diagonal Ambient Light Washes across Home Page */}
@@ -287,7 +362,7 @@ export function HomeView({
       <OpeningCurtain onOpeningStateChange={onOpeningStateChange}>
         <section
           id="home-hero"
-          className="relative flex min-h-[100dvh] w-full flex-col justify-start overflow-hidden bg-[#070911]/94 px-4 pt-16 pb-20 sm:px-6 sm:pt-20 lg:justify-center lg:px-8 lg:pt-24 lg:pb-12"
+          className="relative flex min-h-[100dvh] w-full flex-col justify-start overflow-hidden bg-[#070911]/94 px-4 pt-[68px] pb-6 sm:px-6 sm:pt-20 lg:justify-center lg:px-8 lg:pt-24 lg:pb-12"
         >
           <div
             aria-hidden="true"
@@ -301,94 +376,40 @@ export function HomeView({
           />
           <AmbientBrandBackground />
 
-          <div className="relative z-10 mx-auto w-full max-w-[1380px] xl:pl-24">
-            <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-12">
-            {/* Right (6 cols): Fixed baseline eyebrow + dark shimmer H1 + CTAs */}
-            <div className="lg:col-span-6 space-y-3.5 sm:space-y-5 lg:space-y-6">
-              {/* Fixed single-line baseline alignment for محور فعالیت */}
-              <div className="inline-flex max-w-full items-center gap-2 flex-nowrap overflow-hidden rounded-full border border-white/15 bg-white/[0.05] px-3 py-1 text-[11px] font-semibold text-slate-200 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.5)] backdrop-blur-2xl sm:gap-2.5 sm:px-4 sm:py-1.5 sm:text-[12.5px]">
-                <span className="leading-6 whitespace-nowrap shrink-0 sm:leading-7">محور فعالیت:</span>
-                <RotatingPhraseSlot
-                  phrases={HERO_PHRASES}
-                  className="font-extrabold text-[#34D399] shrink-0"
-                />
-                <span aria-hidden="true" className="hidden sm:inline leading-7 text-[#D5BC91] shrink-0">•</span>
-                <span className="leading-7 whitespace-nowrap font-bold text-[#F87171] shrink-0 hidden sm:inline">
-                  استان اصفهان
-                </span>
+          <div className="relative z-10 mx-auto w-full max-w-[1380px]">
+            <div className="grid items-center gap-5 sm:gap-6 lg:grid-cols-12 lg:gap-12">
+              {heroTextColumn}
+              <div className="flex justify-center lg:col-span-6 lg:justify-end">
+                {featuredSpotlightCard}
               </div>
-
-              <h1 className="text-[22px] font-black leading-[1.35] text-white sm:text-3xl lg:text-5xl lg:leading-[1.28]">
-                معلم تراز انقلاب؛
-                <span className="flowing-gradient-text-dark mt-1 block">
-                  پیشگام اندیشه، فرهنگ و خدمت
-                </span>
-              </h1>
-
-              <p className="max-w-[52ch] text-[13px] leading-6 text-slate-300 sm:text-sm sm:leading-[1.85] lg:text-base lg:leading-[1.9]">
-                روایت رسمی فعالیت‌های تشکیلاتی، بیانیه‌ها، دوره‌های توانمندسازی و اردوهای جهادی بسیج دانشجویی دانشگاه فرهنگیان استان اصفهان در یک درگاه منسجم و بدون نیاز به حساب کاربری.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-2.5 pt-1 sm:gap-3">
-                <MagneticButton
-                  onClick={() => onNavigate({ name: 'forms' })}
-                  className="group inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-[linear-gradient(135deg,#3B3B85_0%,#236535_100%)] px-4 py-2.5 text-xs font-bold text-white shadow-[0_18px_40px_-14px_rgba(59,59,133,0.65)] whitespace-nowrap sm:h-12 sm:gap-2.5 sm:px-6 sm:text-sm"
-                >
-                  <span>ثبت‌نام رویدادها و پرسشنامه‌ها</span>
-                  <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-1.5 sm:h-4 sm:w-4" />
-                </MagneticButton>
-
-                <MagneticButton
-                  strength={0.16}
-                  onClick={() => {
-                    const el = document.getElementById('deputies-showcase');
-                    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                  }}
-                  className="liquid-glass-card group inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold text-white transition-colors hover:border-white/30 hover:bg-white/[0.10] whitespace-nowrap sm:h-12 sm:px-6 sm:text-sm"
-                >
-                  <Layers className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                  <span>معاونت‌ها و کنگره شهدا</span>
-                </MagneticButton>
-              </div>
-
-              {/* Single compact 3-column dark frosted glass stats bar */}
-              <div className="liquid-glass-card grid w-full max-w-md grid-cols-3 divide-x divide-x-reverse divide-white/10 rounded-2xl py-2.5 px-2 text-center text-[11px] text-slate-300 sm:max-w-fit sm:px-3 sm:py-3 sm:text-[12.5px]">
-                <span className="px-1.5 sm:px-4 whitespace-nowrap">
-                  <AnimatedCounter
-                    value={deputies.length}
-                    className="font-black text-white"
-                  />{' '}
-                  معاونت تخصصی
-                </span>
-                <span className="px-1.5 sm:px-4 whitespace-nowrap">
-                  <AnimatedCounter
-                    value={openForms.length}
-                    className="font-black text-[#34D399]"
-                  />{' '}
-                  فرم باز
-                </span>
-                <span className="px-1.5 sm:px-4 whitespace-nowrap">
-                  <AnimatedCounter
-                    value={news.length}
-                    className="font-black text-[#7C82F8]"
-                  />{' '}
-                  گزارش و بیانیه
-                </span>
-              </div>
-            </div>
-
-            {/* Left (6 cols): Deep Obsidian Featured Spotlight Card (shown inside sticky Hero on Desktop >= 1024px) */}
-            <div className="hidden lg:flex lg:col-span-6 justify-end">
-              {featuredSpotlightCard}
             </div>
           </div>
-        </div>
         </section>
       </OpeningCurtain>
 
-      {/* Mobile & Tablet (< 1024px) Featured Spotlight Card flowing seamlessly right below the sticky stage — ZERO clipping */}
-      <section className="relative z-10 mx-auto flex max-w-[1380px] justify-center px-4 pt-4 pb-4 sm:px-6 lg:hidden">
-        {featuredSpotlightCard}
+      {/* Mobile & Tablet (< 1024px ONLY): Real unclipped normal-flow Hero stack (ZERO h-[100dvh] overflow-hidden clipping, ZERO overlap with Urgent bar!) */}
+      <section
+        aria-label="معرفی پایگاه"
+        className="relative z-10 -mt-[100dvh] flex h-auto w-full flex-col gap-5 overflow-visible bg-[#070911]/94 px-4 pt-[68px] pb-5 sm:gap-6 sm:px-6 sm:pt-20 sm:pb-6 lg:hidden"
+      >
+        <div
+          aria-hidden="true"
+          className="obsidian-square-pattern pointer-events-none absolute inset-0"
+          style={{
+            maskImage:
+              'radial-gradient(ellipse 92% 84% at 50% 34%, rgba(0,0,0,0.95) 0%, transparent 100%)',
+            WebkitMaskImage:
+              'radial-gradient(ellipse 92% 84% at 50% 34%, rgba(0,0,0,0.95) 0%, transparent 100%)',
+          }}
+        />
+        <AmbientBrandBackground />
+
+        <div className="relative z-10 mx-auto flex w-full max-w-[640px] flex-col gap-5 sm:gap-6">
+          {heroTextColumn}
+          <div className="flex justify-center">
+            {featuredSpotlightCard}
+          </div>
+        </div>
       </section>
 
       {/* UNIFIED DARK FROSTED GLASS URGENT ANNOUNCEMENTS BAR */}
@@ -396,7 +417,7 @@ export function HomeView({
         <section
           id="urgent-strip"
           aria-label="اطلاعیه‌های فوری"
-          className="relative z-20 mx-auto max-w-[1380px] px-4 pt-2 pb-2 sm:px-6 sm:pt-4 lg:px-8 xl:pl-24"
+          className="relative z-10 mx-auto max-w-[1380px] px-4 pt-0 pb-2 sm:px-6 lg:px-8 lg:pt-4"
           onMouseEnter={() => setUrgentPaused(true)}
           onMouseLeave={() => setUrgentPaused(false)}
         >
@@ -468,7 +489,7 @@ export function HomeView({
 
       {/* CHAPTER 2 — DARK OBSIDIAN NEWS & ANNOUNCEMENTS BENTO GRID */}
       <section className="relative bg-transparent py-10 sm:py-14 lg:py-20">
-        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8 xl:pl-24">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-6 border-b border-white/10 pb-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <span className="block text-[12px] font-bold text-[#57D9E4]">آرشیو روزآمد</span>
@@ -643,7 +664,7 @@ export function HomeView({
         />
         <AmbientBrandBackground />
 
-        <div className="relative z-10 mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8 xl:pl-24">
+        <div className="relative z-10 mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <div className="mb-10 flex flex-col items-center text-center sm:mb-14">
             <div className="emblem-float-3d relative mb-5 flex h-20 w-20 items-center justify-center sm:mb-6 sm:h-24 sm:w-24">
               <div
@@ -1063,7 +1084,7 @@ export function HomeView({
             filter: 'blur(90px)',
           }}
         />
-        <div className="relative z-10 mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8 xl:pl-24">
+        <div className="relative z-10 mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <div className="relative overflow-hidden rounded-3xl border border-[#D5BC91]/25 bg-[linear-gradient(135deg,rgba(15,12,20,0.92)_0%,rgba(28,14,18,0.88)_52%,rgba(11,14,24,0.94)_100%)] p-5 shadow-[0_32px_84px_-28px_rgba(0,0,0,0.82)] backdrop-blur-2xl sm:p-8 lg:p-12">
             {/* Razor-thin luminous top crimson/gold hairline */}
             <div
@@ -1129,7 +1150,7 @@ export function HomeView({
       <section className="relative overflow-hidden py-10 text-white sm:py-14 lg:py-20 border-t border-white/10">
         <AmbientBrandBackground />
 
-        <div className="relative z-10 mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8 xl:pl-24">
+        <div className="relative z-10 mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
               <span className="block text-[12px] font-bold text-[#57D9E4]">سامانه تعاملی بدون نیاز به حساب کاربری</span>

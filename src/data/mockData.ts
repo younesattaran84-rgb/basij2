@@ -11,9 +11,9 @@ import type {
 import { relativeIsoDays } from '../utils/persian';
 
 export const BRAND_ASSETS = {
-  basijLogo: '/assets/aistudio/___________________0e8e9337.png',
-  baleLogo: '/assets/aistudio/Bale_logo_ef39fdd6.png',
-  eitaaLogo: '/assets/aistudio/Eitaa-Logo-1030x1030_c_b437a468.png',
+  basijLogo: '/assets/basij-logo.webp',
+  baleLogo: '/assets/bale-logo.webp',
+  eitaaLogo: '/assets/eitaa-logo.webp',
 } as const;
 
 export const SOCIAL_LINKS = [
