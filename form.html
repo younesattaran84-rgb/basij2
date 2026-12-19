@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- @page:forms -->
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تکمیل فرم | بسیج دانشجویی دانشگاه فرهنگیان استان اصفهان</title>
+    <link rel="icon" type="image/png" href="./assets/aistudio/___________________0e8e9337.png" />
+    <link rel="stylesheet" href="./src/styles/tokens.css" />
+    <link rel="stylesheet" href="./src/styles/base.css" />
+    <link rel="stylesheet" href="./src/styles/components.css" />
+    <link rel="stylesheet" href="./src/styles/pages.css" />
+  </head>
+  <body class="form-page-body">
+    <header class="form-topbar">
+      <div class="container form-topbar__inner">
+        <div style="display:flex;align-items:center;gap:12px;min-inline-size:0;">
+          <a href="./index.html" class="brand__logo-box" aria-label="صفحهٔ اصلی">
+            <img
+              src="./assets/aistudio/___________________0e8e9337.png"
+              alt="نشان بسیج دانشجویی دانشگاه فرهنگیان استان اصفهان"
+              class="brand__logo"
+              width="42"
+              height="35"
+            />
+          </a>
+          <div style="display:flex;flex-direction:column;line-height:1.3;min-inline-size:0;">
+            <strong style="font-size:0.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">مرکز فرم‌ها</strong>
+            <span style="font-size:0.78rem;color:var(--muted);" data-form-organizer></span>
+          </div>
+        </div>
+        <a href="./forms.html" class="btn btn--secondary btn--sm" data-form-back>بازگشت به فرم‌ها</a>
+      </div>
+    </header>
+
+    <main id="main-content" data-form-flow-root></main>
+    <script type="module" src="./src/scripts/form-flow.js"></script>
+  </body>
+</html>
